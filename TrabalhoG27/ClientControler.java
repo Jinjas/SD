@@ -79,7 +79,6 @@ public class ClientControler {
         }
     }
     public void logout(Account acc) throws IOException {
-        menu.cleanResults();
         if(acc != null)
             c.send(0,1,ask,acc);
     }

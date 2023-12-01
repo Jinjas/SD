@@ -99,14 +99,9 @@ public class Menu  {
     }
 
     public void saveResultsInFile(String result) throws IOException {
-        File file = new File("tests/results");
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, true))) {
+        String filepath = "tests/results";
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filepath, true))) {
             writer.write(result + "\n\n");
         }
-    }
-
-    public void cleanResults(){
-        File file = new File("tests/results");
-        file.delete();
     }
 }
