@@ -22,7 +22,7 @@ public class ServerSwitcher {
         for (;;) {
             Frame frame = c.receive();
             if (frame.src != 1){
-                System.out.println("recieved something from src:" + frame.src);
+                System.out.println("received something from src:" + frame.src);
                 return;
             }
             if (frame.tag == 0){

@@ -36,20 +36,23 @@ public class ClientControler {
         }
         return null;
     }
-    public void askQuery() {
+    public void askQuery() throws IOException {
 
         int i;
         while ((i = menu.clientMenu()) != 0) {
             ask += 1;
-            //askquest
+            //ask quest
             if (i == 1) {
-                Quest quest = new Quest(1000, menu.askQuest());
+                String filepath = menu.askFilepath();
+                Quest quest = new Quest(1000, menu.askQuest(filepath));
                 Thread thread = new Thread (() -> {
                     try {
                         c.send(2, 1, ask, quest);
                         Frame frame = c.receive();
                         if (frame.tag == 2 && frame.src == 0) {
-                            System.out.println("quest number: "+ frame.ask +" content:" + frame.obj);//o que querem daqui
+                            String result = "quest number " + frame.ask + "\ncontent:" + frame.obj;
+                            System.out.println(result);     //o que querem daqui
+                            menu.saveResultsInFile(result);
                         }
                     } catch (IOException e) {
                         throw new RuntimeException(e);
@@ -57,14 +60,14 @@ public class ClientControler {
                 });
                 thread.start();
             }
-            //askstats
+            //ask stats
             else if (i == 2){
                 Thread thread = new Thread (() -> {
                 try {
                     c.send(3, 1, ask, "");
                     Frame frame = c.receive();
                     if (frame.tag == 3 && frame.src == 0) {
-                        System.out.println("quest number: "+ frame.ask +" content:" + frame.obj);
+                        System.out.println("quest number "+ frame.ask +"\ncontent:" + frame.obj);
                     }
                 }
                 catch (IOException e) {
@@ -76,7 +79,8 @@ public class ClientControler {
         }
     }
     public void logout(Account acc) throws IOException {
-            if(acc != null)
-                c.send(0,1,ask,acc);
+        menu.cleanResults();
+        if(acc != null)
+            c.send(0,1,ask,acc);
     }
 }

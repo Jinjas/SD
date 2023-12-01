@@ -4,7 +4,6 @@ public class Frame {
     public final int tag;
     public final int src;
     public final int ask;
-
     public Object obj;
 
     public Frame(int tag,int src, int ask, Object obj) {
